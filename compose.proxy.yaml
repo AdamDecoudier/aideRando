@@ -1,0 +1,9 @@
+# Un serveur web occupe déjà les ports 80 et 443 : il gère le HTTPS et renvoie vers le port 8080.
+services:
+  app:
+    build: .
+    restart: unless-stopped
+    environment:
+      ADRESSE: ":80"
+    ports:
+      - "127.0.0.1:${PORT:-8080}:80"

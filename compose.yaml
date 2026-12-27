@@ -1,0 +1,14 @@
+# Installation simple : aucun autre site sur le VPS. HTTPS automatique.
+services:
+  app:
+    build: .
+    restart: unless-stopped
+    environment:
+      ADRESSE: ${DOMAINE:?Indique DOMAINE dans le fichier .env}
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - certificats:/data
+volumes:
+  certificats:

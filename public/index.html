@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Aide Rando</title>
+<meta name="description" content="La check-list de l'animateur de randonnée.">
+<meta name="theme-color" content="#14432a">
+<meta name="apple-mobile-web-app-title" content="Aide Rando">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icone-192.png">
+<link rel="apple-touch-icon" href="icone-180.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <a id="retour" href="#/" aria-label="Retour" hidden>‹</a>
+  <h1 id="titre">Aide Rando</h1>
+  <button id="secours" type="button">Secours</button>
+</header>
+<p id="maj" hidden>Nouvelle version prête. <button type="button">Mettre à jour</button></p>
+<main id="vue"><noscript>Active JavaScript pour utiliser l'application.</noscript></main>
+<div id="info" role="status" aria-live="polite"></div>
+<dialog id="d-secours" aria-labelledby="t-secours"></dialog>
+<dialog id="d-message" aria-label="Message"></dialog>
+<dialog id="d-grand" aria-label="Message d'accueil en grand"></dialog>
+<script type="module" src="app.js"></script>
+</body>
+</html>
