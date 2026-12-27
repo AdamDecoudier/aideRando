@@ -4,6 +4,14 @@ La check-list de l'animateur de randonnée, de la préparation au retour. Sans c
 
 **Toutes les données restent sur le téléphone.** Le VPS distribue seulement l'application : il ne reçoit ni les randos, ni les notes, ni les contacts. Plusieurs clubs peuvent donc utiliser la même adresse, et chacun ne voit que ses propres randos.
 
+## Publier sur GitHub Pages (sans VPS)
+
+1. Rends le dépôt public : **Settings**, **General**, tout en bas **Change visibility**. Un abonnement GitHub payant permet de le garder privé ; retire alors la ligne `if` de `.github/workflows/pages.yml`.
+2. **Settings**, **Pages**, **Source** : choisis **GitHub Actions**.
+3. **Actions**, **Publier sur GitHub Pages**, **Run workflow**.
+
+L'application est ensuite à l'adresse <https://adamdecoudier.github.io/aideRando/>. Chaque modification envoyée sur la branche par défaut est publiée automatiquement, si les tests passent.
+
 ## Installer sur le VPS
 
 Il faut un nom de domaine (ou sous-domaine) dont l'enregistrement DNS `A` pointe vers le VPS, ainsi que Git et Docker avec Docker Compose. Pour installer Docker, suis la [documentation officielle](https://docs.docker.com/engine/install/).

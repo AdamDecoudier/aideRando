@@ -6,16 +6,17 @@ const captures = process.env.CAPTURES;
 const csp = fs.readFileSync(path.join(__dirname, '../Caddyfile'), 'utf8').match(/Content-Security-Policy "(.*)"/)[1];
 const types = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.png': 'image/png', '.webmanifest': 'application/manifest+json', '.json': 'application/json' };
 let version = 'dev';
+const BASE = '/aideRando/'; // sous-dossier, comme sur GitHub Pages
 const serveur = http.createServer((q, s) => {
-  const f = path.join(racine, q.url === '/' ? 'index.html' : path.normalize(q.url));
-  if (!fs.existsSync(f)) { s.writeHead(404); return s.end(); }
+  const f = path.join(racine, path.normalize(q.url.replace(BASE, '/')).replace(/^\/$/, 'index.html'));
+  if (!q.url.startsWith(BASE) || !fs.existsSync(f)) { s.writeHead(404); return s.end(); }
   s.writeHead(200, { 'content-type': types[path.extname(f)], 'content-security-policy': csp, 'cache-control': 'no-cache' });
   s.end(f.endsWith('sw.js') ? fs.readFileSync(f, 'utf8').replace("'dev'", `'${version}'`) : fs.readFileSync(f));
 });
 (async () => {
   await new Promise((ok) => serveur.listen(0, ok));
   // URL=http://localhost:8080/ teste une installation réelle (sans l'essai de mise à jour).
-  const url = process.env.URL || `http://localhost:${serveur.address().port}/`;
+  const url = process.env.URL || `http://localhost:${serveur.address().port}${BASE}`;
   const nav = await chromium.launch();
   const ctx = await nav.newContext({ ...devices['Pixel 7'], locale: 'fr-FR', geolocation: { latitude: 45.12345, longitude: 5.54321, accuracy: 8 }, permissions: ['geolocation', 'clipboard-read', 'clipboard-write'] });
   const p = await ctx.newPage();

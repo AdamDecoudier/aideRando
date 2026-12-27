@@ -1,0 +1,32 @@
+name: Publier sur GitHub Pages
+on:
+  push:
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+jobs:
+  publier:
+    # Rien n'est publié tant que le dépôt est privé, ni depuis une autre branche.
+    if: ${{ !github.event.repository.private && github.ref_name == github.event.repository.default_branch }}
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - run: npm test
+      - name: Donner une version aux fichiers
+        run: |
+          v=$(find public -type f | sort | xargs cat | sha256sum | cut -c1-12)
+          sed -i "s/const VERSION = 'dev'/const VERSION = '$v'/" public/sw.js
+          grep -q "'$v'" public/sw.js
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: public
+      - id: pages
+        uses: actions/deploy-pages@v5

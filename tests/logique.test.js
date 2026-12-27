@@ -69,5 +69,5 @@ test('sauvegardes invalides refusées', () => {
 });
 test('tous les fichiers sont disponibles hors ligne', () => {
   const sw = readFileSync(new URL('../public/sw.js', import.meta.url), 'utf8');
-  for (const f of readdirSync(new URL('../public', import.meta.url))) if (!['sw.js', 'index.html'].includes(f)) assert.ok(sw.includes(`'/${f}'`), f);
+  for (const f of readdirSync(new URL('../public', import.meta.url))) if (!['sw.js', 'index.html'].includes(f)) assert.ok(sw.includes(`'${f}'`), f);
 });

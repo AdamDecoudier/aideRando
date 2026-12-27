@@ -487,7 +487,7 @@ if ('serviceWorker' in navigator) {
       sw.postMessage('activer');
     };
   };
-  navigator.serviceWorker.register('/sw.js').then((reg) => {
+  navigator.serviceWorker.register('sw.js').then((reg) => {
     if (reg.waiting && navigator.serviceWorker.controller) proposer(reg.waiting);
     reg.addEventListener('updatefound', () => {
       const sw = reg.installing;
